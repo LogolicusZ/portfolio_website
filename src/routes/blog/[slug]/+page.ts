@@ -1,7 +1,5 @@
 import { error } from '@sveltejs/kit';
 
-export const prerender = true;
-
 const modules = import.meta.glob('/src/lib/posts/*.md');
 
 export async function load({ params }) {

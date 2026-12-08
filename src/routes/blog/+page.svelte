@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { inview } from '$lib/utils/inview';
   import IndexEntry from '$lib/components/IndexEntry.svelte';
 
   let { data } = $props();

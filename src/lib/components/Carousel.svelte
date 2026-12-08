@@ -92,7 +92,7 @@
 
 {#if images.length > 1}
   <div class="absolute bottom-2 left-1/2 flex -translate-x-1/2 sm:bottom-4">
-    {#each images as image, i}
+    {#each images, i}
       <button
         type="button"
         onclick={() => (current = i)}

@@ -1,5 +1,3 @@
-export const prerender = true;
-
 export async function load() {
   const modules = import.meta.glob('/src/lib/posts/*.md', { eager: true });
   const posts = Object.entries(modules)
