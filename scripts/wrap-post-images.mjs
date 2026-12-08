@@ -28,7 +28,7 @@ async function dimsFor(src) {
     const m = await sharp(path.join(STATIC, src.replace(/^\//, ""))).metadata();
     v = { w: m.width, h: m.height };
   } catch {
-    v = null;
+    // Unreadable file: leave v as null.
   }
   cache.set(src, v);
   return v;
