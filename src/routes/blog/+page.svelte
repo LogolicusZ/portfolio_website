@@ -13,7 +13,7 @@
   <h1 class="sr-only">Blog</h1>
 
   <div class="grid w-full grid-cols-1 gap-3 md:grid-cols-2">
-    {#each data.posts as post, i}
+    {#each data.posts as post, i (post.slug)}
       <IndexEntry
         href="/blog/{post.slug}"
         title={post.title}

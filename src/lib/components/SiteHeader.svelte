@@ -61,7 +61,7 @@
 >
   <nav aria-label="Primary" class="nav-pill text-center">
     <ul class="flex items-center justify-center gap-x-[clamp(0.75rem,4.4vw,4.2rem)] whitespace-nowrap">
-      {#each nav as link}
+      {#each nav as link (link.href)}
         <li>
           <a
             href={link.href}

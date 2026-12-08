@@ -49,7 +49,7 @@
       </svg>
     </a>
 
-    {#each links as link}
+    {#each links as link (link.href)}
       <a
         href={link.href}
         target="_blank"

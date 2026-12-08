@@ -12,7 +12,7 @@
   <h1 class="sr-only">Projects</h1>
 
   <div class="grid w-full grid-cols-1 gap-3 md:grid-cols-2">
-    {#each data.projects as project, i}
+    {#each data.projects as project, i (project.slug)}
       <a
         href="/projects/{project.slug}"
         use:inview={i * 80}
