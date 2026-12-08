@@ -34,7 +34,7 @@
   <meta property="og:image" content="/assets/img/preview.avif" />
 
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="httlogolicusz.com/" />
+  <meta property="twitter:url" content="https://logolicusz.com/" />
   <meta property="twitter:title" content="Home" />
   <meta
     property="twitter:description"
