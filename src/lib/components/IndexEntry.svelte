@@ -11,7 +11,6 @@
     image = null,
     delay = 0,
     priority = false,
-    split = false,
   }: {
     href: string;
     title: string;
@@ -20,12 +19,11 @@
     image?: Image | null;
     delay?: number;
     priority?: boolean;
-    split?: boolean;
   } = $props();
 </script>
 
-<a {href} use:inview={delay} class="reveal unset-link group block no-underline md:odd:last:col-span-2 md:odd:last:mx-auto md:odd:last:w-[calc(50%-0.375rem)] {split ? 'text-left' : 'text-center'}">
-  {#if split && image}
+<a {href} use:inview={delay} class="reveal unset-link group block no-underline md:odd:last:col-span-2 md:odd:last:mx-auto md:odd:last:w-[calc(50%-0.375rem)] text-left">
+  {#if image}
     <div class="relative overflow-hidden rounded-sm">
       <img
         src={image.path}
@@ -65,19 +63,7 @@
       </div>
     </div>
   {:else}
-  {#if image}
-    <img
-      src={image.path}
-      alt={image.alt}
-      width={image.width}
-      height={image.height}
-      loading={priority ? "eager" : "lazy"}
-      fetchpriority={priority ? "high" : undefined}
-      class="aspect-video w-full rounded-sm object-cover transition-opacity duration-300 group-hover:opacity-85"
-    />
-  {/if}
-
-  {#if split}
+    <!-- Text-only fallback for posts without a banner. -->
     <div class="mt-5 flex items-start justify-between gap-6">
       <h2
         class="font-spire text-5xl leading-none tracking-tight decoration-1 underline-offset-[0.15em] group-hover:underline sm:text-7xl"
@@ -94,21 +80,5 @@
         {/if}
       </div>
     </div>
-  {:else}
-  {#if meta}
-    <p class="mt-7 text-xs tracking-[0.2em] text-neutral-500 uppercase">{meta}</p>
-  {/if}
-
-  <h2
-    class="mt-2 font-spire text-2xl tracking-tight text-balance decoration-1 underline-offset-[0.3em] group-hover:underline sm:text-3xl"
-    class:mt-7={!meta}
-  >
-    {title}
-  </h2>
-
-  {#if description}
-    <p class="mx-auto mt-3 max-w-lg text-pretty text-neutral-500">{description}</p>
-  {/if}
-  {/if}
   {/if}
 </a>

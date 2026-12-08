@@ -6,12 +6,13 @@
 
   interface Props {
     images: CarouselImage[];
-    autoplay?: boolean;
-    interval?: number;
     showControls?: boolean;
   }
 
-  let { images, autoplay = true, interval = 15000, showControls = false }: Props = $props();
+  let { images, showControls = false }: Props = $props();
+
+  const AUTOPLAY_INTERVAL_MS = 15000;
+  const SWIPE_THRESHOLD_PX = 50;
 
   let current = $state(0);
   let touchStartX = 0;
@@ -35,12 +36,12 @@
 
   function handleTouchEnd(e: TouchEvent) {
     const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    if (Math.abs(dx) > SWIPE_THRESHOLD_PX) (dx < 0 ? next : prev)();
   }
 
   $effect(() => {
-    if (!autoplay || images.length <= 1) return;
-    const id = setInterval(next, interval);
+    if (images.length <= 1) return;
+    const id = setInterval(next, AUTOPLAY_INTERVAL_MS);
     return () => clearInterval(id);
   });
 </script>
