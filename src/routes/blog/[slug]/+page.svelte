@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount } from 'svelte';
   import { initPhotoSwipe } from '$lib/photoswipe';
   import { formatDate } from '$lib/utils/posts';
 
@@ -8,16 +8,8 @@
   // Images in post bodies opt in by wrapping in <a data-pswp-width …>, giving
   // them the same click-to-zoom behaviour as the Gallery and Projects pages.
   let bodyEl: HTMLDivElement;
-  let destroyLightbox: (() => void) | null = null;
 
-  onMount(() => {
-    destroyLightbox = initPhotoSwipe(bodyEl);
-  });
-
-  onDestroy(() => {
-    destroyLightbox?.();
-    destroyLightbox = null;
-  });
+  onMount(() => initPhotoSwipe(bodyEl));
   const { content: Content, meta } = data;
   const date = formatDate(meta.date);
 </script>

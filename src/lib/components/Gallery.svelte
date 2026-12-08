@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, onDestroy } from 'svelte';
+	import { onMount } from 'svelte';
 	import { initPhotoSwipe } from '$lib/photoswipe';
 	import { inview } from '$lib/utils/inview';
 
@@ -19,7 +19,6 @@
 	}: { images: Image[]; hero?: Image | null; archive?: boolean } = $props();
 
 	let galleryEl = $state() as HTMLDivElement;
-	let destroyLightbox: (() => void) | null = null;
 	let columnCount = $state(3);
 
 	function computeColumnCount() {
@@ -55,15 +54,11 @@
 		mountedAt = performance.now();
 		computeColumnCount();
 		window.addEventListener('resize', computeColumnCount);
-		destroyLightbox = initPhotoSwipe(galleryEl);
-	});
-
-	onDestroy(() => {
-		if (typeof window !== 'undefined') {
+		const destroyLightbox = initPhotoSwipe(galleryEl);
+		return () => {
 			window.removeEventListener('resize', computeColumnCount);
-		}
-		destroyLightbox?.();
-		destroyLightbox = null;
+			destroyLightbox();
+		};
 	});
 </script>
 
