@@ -1,10 +1,3 @@
-interface Keyboard {
-  id: string;
-  name: string;
-  images: Image[];
-
-}
-
 interface Image {
   alt: string;
   src: string;
@@ -12,4 +5,4 @@ interface Image {
   height: number;
 }
 
-export type { Keyboard, Image };
+export type { Image };
