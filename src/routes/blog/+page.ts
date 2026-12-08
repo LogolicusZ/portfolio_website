@@ -1,8 +1,10 @@
+import { slugFromPath, type PostModule } from '$lib/utils/posts';
+
 export async function load() {
-  const modules = import.meta.glob('/src/lib/posts/*.md', { eager: true });
+  const modules = import.meta.glob<PostModule>('/src/lib/posts/*.md', { eager: true });
   const posts = Object.entries(modules)
-    .map(([path, mod]: any) => ({
-      slug: path.split('/').pop().replace('.md', ''),
+    .map(([path, mod]) => ({
+      slug: slugFromPath(path),
       ...mod.metadata
     }))
     .filter((p) => !p.draft)

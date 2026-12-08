@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import { initPhotoSwipe } from '$lib/photoswipe';
+  import { formatDate } from '$lib/utils/posts';
 
   let { data } = $props();
 
@@ -18,14 +19,7 @@
     destroyLightbox = null;
   });
   const { content: Content, meta } = data;
-
-  // Explicit locale — a bare toLocaleDateString() formats with the server's
-  // locale during prerender and the visitor's on hydration, which mismatch.
-  const date = new Date(meta.date).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  });
+  const date = formatDate(meta.date);
 </script>
 
 <svelte:head>

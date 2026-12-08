@@ -1,15 +1,8 @@
 <script lang="ts">
   import IndexEntry from '$lib/components/IndexEntry.svelte';
+  import { formatDate } from '$lib/utils/posts';
 
   let { data } = $props();
-
-  // Explicit locale so the server and client render the same string.
-  const formatDate = (d: string) =>
-    new Date(d).toLocaleDateString('en-GB', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
-    });
 </script>
 
 <svelte:head>
