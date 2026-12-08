@@ -10,8 +10,12 @@
   let bodyEl: HTMLDivElement;
 
   onMount(() => initPhotoSwipe(bodyEl));
-  const { content: Content, meta } = data;
-  const date = formatDate(meta.date);
+
+  // Derived so a post-to-post navigation, which reuses this component,
+  // swaps in the new post instead of keeping the first one.
+  const Content = $derived(data.content);
+  const meta = $derived(data.meta);
+  const date = $derived(formatDate(data.meta.date));
 </script>
 
 <svelte:head>
