@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import IndexEntry from '$lib/components/IndexEntry.svelte';
 
   let { data } = $props();
@@ -14,7 +15,7 @@
   <div class="grid w-full grid-cols-1 gap-3 md:grid-cols-2">
     {#each data.projects as project, i (project.slug)}
       <IndexEntry
-        href="/projects/{project.slug}"
+        href={resolve(`/projects/${project.slug}`)}
         title={project.title}
         description={project.description}
         image={project.banner}

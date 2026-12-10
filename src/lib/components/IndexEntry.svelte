@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ResolvedPathname } from "$app/types";
   import { inview } from "$lib/utils/inview";
 
   type Image = { path: string; alt: string; width?: number; height?: number };
@@ -14,7 +15,7 @@
     cta = "Read me",
     shaded = true,
   }: {
-    href: string;
+    href: ResolvedPathname;
     title: string;
     description?: string;
     meta?: string;

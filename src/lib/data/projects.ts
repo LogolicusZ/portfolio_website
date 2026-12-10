@@ -1,5 +1,6 @@
 export type Project = {
-  slug: string;
+  // Each slug has its own route under src/routes/projects/.
+  slug: "juna" | "krchv";
   title: string;
   description: string;
   banner: { path: string; alt: string };

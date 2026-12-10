@@ -1,4 +1,5 @@
 <script>
+  import { resolve } from '$app/paths';
   import { inview } from '$lib/utils/inview';
 
   const disciplines = [
@@ -89,7 +90,7 @@
           <p class="max-w-md text-base leading-snug sm:text-lg min-[1512px]:max-w-[29.6vw] min-[1512px]:text-[1.19vw]">
             {discipline.text}
             {#if discipline.title === 'Design'}
-              My latest is <a href="/projects/juna">Juna</a>.
+              My latest is <a href={resolve('/projects/juna')}>Juna</a>.
             {/if}
           </p>
         </div>
@@ -109,7 +110,7 @@
       <div use:inview class="reveal">
         <p class="text-base text-neutral-500 sm:text-lg min-[1512px]:text-[1.19vw]">Think we’d work well together?</p>
         <a
-          href="/contact/"
+          href={resolve('/contact')}
           class="pill unset-link mt-3 block w-fit text-[clamp(2rem,9vw,3rem)] md:text-[clamp(2rem,3vw,3rem)] leading-tight decoration-[0.06em] underline-offset-[0.12em] min-[1512px]:mt-[0.79vw] min-[1512px]:text-[3vw]"
         >
           Get in touch

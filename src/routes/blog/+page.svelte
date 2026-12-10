@@ -1,5 +1,6 @@
 <script lang="ts">
   import IndexEntry from '$lib/components/IndexEntry.svelte';
+  import { resolve } from '$app/paths';
   import { formatDate } from '$lib/utils/posts';
 
   let { data } = $props();
@@ -15,7 +16,7 @@
   <div class="grid w-full grid-cols-1 gap-3 md:grid-cols-2">
     {#each data.posts as post, i (post.slug)}
       <IndexEntry
-        href="/blog/{post.slug}"
+        href={resolve('/blog/[slug]', { slug: post.slug })}
         title={post.title}
         description={post.description}
         meta={post.date ? formatDate(post.date) : ''}
