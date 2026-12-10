@@ -77,9 +77,9 @@
 			</a>
 		{/if}
 		<div class={archive ? 'flex gap-1' : 'flex gap-4'}>
-			{#each columns as column, c}
+			{#each columns as column, c (c)}
 				<div class={archive ? 'flex min-w-0 flex-1 flex-col gap-1' : 'flex flex-1 flex-col gap-4'}>
-					{#each column as image}
+					{#each column as image (image)}
 						<a
 							use:inview={archive ? archiveDelay(c) : 0}
 							href={asset(image.src)}

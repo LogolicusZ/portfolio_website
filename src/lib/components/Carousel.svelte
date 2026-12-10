@@ -60,7 +60,7 @@
   ontouchend={handleTouchEnd}
 >
   <div class="relative w-full aspect-4/3 max-h-[min(65dvh,700px)] overflow-hidden rounded-sm">
-    {#each images as image, i}
+    {#each images as image, i (image)}
       <img
         src={image.src}
         alt={image.alt}

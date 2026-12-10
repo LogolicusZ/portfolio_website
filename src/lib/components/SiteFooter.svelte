@@ -51,6 +51,8 @@
       </svg>
     </a>
 
+    <!-- External URLs: resolve() is only for routes inside the site. -->
+    <!-- eslint-disable svelte/no-navigation-without-resolve -->
     {#each links as link (link.href)}
       <a
         href={link.href}
@@ -61,6 +63,7 @@
         {link.label}
       </a>
     {/each}
+    <!-- eslint-enable svelte/no-navigation-without-resolve -->
 
     <a
       href={resolve("/contact")}

@@ -94,6 +94,8 @@
   <footer use:inview class="reveal mt-0.75 pt-8">
     <p class="text-[11px] uppercase tracking-[0.2em] opacity-50 mb-4">Links</p>
     <ul class="flex flex-col gap-2">
+      <!-- External URLs: resolve() is only for routes inside the site. -->
+      <!-- eslint-disable svelte/no-navigation-without-resolve -->
       {#each links as { href, label } (href)}
         <li>
           <a
@@ -107,6 +109,7 @@
           </a>
         </li>
       {/each}
+      <!-- eslint-enable svelte/no-navigation-without-resolve -->
     </ul>
   </footer>
 </section>
