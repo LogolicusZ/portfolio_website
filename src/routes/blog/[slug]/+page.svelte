@@ -1,31 +1,21 @@
 <script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount } from 'svelte';
   import { initPhotoSwipe } from '$lib/photoswipe';
+  import { formatDate } from '$lib/utils/posts';
 
   let { data } = $props();
 
   // Images in post bodies opt in by wrapping in <a data-pswp-width …>, giving
   // them the same click-to-zoom behaviour as the Gallery and Projects pages.
   let bodyEl: HTMLDivElement;
-  let destroyLightbox: (() => void) | null = null;
 
-  onMount(() => {
-    destroyLightbox = initPhotoSwipe(bodyEl);
-  });
+  onMount(() => initPhotoSwipe(bodyEl));
 
-  onDestroy(() => {
-    destroyLightbox?.();
-    destroyLightbox = null;
-  });
-  const { content: Content, meta } = data;
-
-  // Explicit locale — a bare toLocaleDateString() formats with the server's
-  // locale during prerender and the visitor's on hydration, which mismatch.
-  const date = new Date(meta.date).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  });
+  // Derived so a post-to-post navigation, which reuses this component,
+  // swaps in the new post instead of keeping the first one.
+  const Content = $derived(data.content);
+  const meta = $derived(data.meta);
+  const date = $derived(formatDate(data.meta.date));
 </script>
 
 <svelte:head>

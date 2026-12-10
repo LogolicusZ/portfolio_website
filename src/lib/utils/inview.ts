@@ -4,11 +4,13 @@ export function inview(node: HTMLElement, delay: number | (() => number) = 0) {
     return {};
   }
 
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        setTimeout(
+        timer = setTimeout(
           () => node.classList.add("is-visible"),
           typeof delay === "function" ? delay() : delay,
         );
@@ -22,6 +24,7 @@ export function inview(node: HTMLElement, delay: number | (() => number) = 0) {
 
   return {
     destroy() {
+      clearTimeout(timer);
       observer.disconnect();
     },
   };

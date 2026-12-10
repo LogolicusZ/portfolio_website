@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ResolvedPathname } from "$app/types";
   import { inview } from "$lib/utils/inview";
 
   type Image = { path: string; alt: string; width?: number; height?: number };
@@ -11,21 +12,25 @@
     image = null,
     delay = 0,
     priority = false,
-    split = false,
+    cta = "Read me",
+    shaded = true,
   }: {
-    href: string;
+    href: ResolvedPathname;
     title: string;
     description?: string;
     meta?: string;
     image?: Image | null;
     delay?: number;
     priority?: boolean;
-    split?: boolean;
+    /** Text revealed over the image on hover/focus. */
+    cta?: string;
+    /** Darken the image slightly before hover. */
+    shaded?: boolean;
   } = $props();
 </script>
 
-<a {href} use:inview={delay} class="reveal unset-link group block no-underline md:odd:last:col-span-2 md:odd:last:mx-auto md:odd:last:w-[calc(50%-0.375rem)] {split ? 'text-left' : 'text-center'}">
-  {#if split && image}
+<a {href} use:inview={delay} class="reveal unset-link group block no-underline md:odd:last:col-span-2 md:odd:last:mx-auto md:odd:last:w-[calc(50%-0.375rem)] text-left">
+  {#if image}
     <div class="relative overflow-hidden rounded-sm">
       <img
         src={image.path}
@@ -37,15 +42,15 @@
         class="aspect-video w-full object-cover"
       />
 
-      <!-- Slightly darkened by default so the text reads; darkens further on
-           hover/focus and reveals the call to action. -->
+      <!-- Optionally darkened by default so the text reads; darkens further
+           on hover/focus and reveals the call to action. -->
       <div
-        class="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors duration-300 group-hover:bg-black/60 group-focus-visible:bg-black/60"
+        class="absolute inset-0 flex items-center justify-center {shaded ? 'bg-black/30' : 'bg-black/0'} transition-colors duration-300 group-hover:bg-black/60 group-focus-visible:bg-black/60"
       >
         <span
           class="font-mono text-sm tracking-widest text-white uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
-          Read me
+          {cta}
         </span>
       </div>
 
@@ -65,19 +70,7 @@
       </div>
     </div>
   {:else}
-  {#if image}
-    <img
-      src={image.path}
-      alt={image.alt}
-      width={image.width}
-      height={image.height}
-      loading={priority ? "eager" : "lazy"}
-      fetchpriority={priority ? "high" : undefined}
-      class="aspect-video w-full rounded-sm object-cover transition-opacity duration-300 group-hover:opacity-85"
-    />
-  {/if}
-
-  {#if split}
+    <!-- Text-only fallback for posts without a banner. -->
     <div class="mt-5 flex items-start justify-between gap-6">
       <h2
         class="font-spire text-5xl leading-none tracking-tight decoration-1 underline-offset-[0.15em] group-hover:underline sm:text-7xl"
@@ -94,21 +87,5 @@
         {/if}
       </div>
     </div>
-  {:else}
-  {#if meta}
-    <p class="mt-7 text-xs tracking-[0.2em] text-neutral-500 uppercase">{meta}</p>
-  {/if}
-
-  <h2
-    class="mt-2 font-spire text-2xl tracking-tight text-balance decoration-1 underline-offset-[0.3em] group-hover:underline sm:text-3xl"
-    class:mt-7={!meta}
-  >
-    {title}
-  </h2>
-
-  {#if description}
-    <p class="mx-auto mt-3 max-w-lg text-pretty text-neutral-500">{description}</p>
-  {/if}
-  {/if}
   {/if}
 </a>

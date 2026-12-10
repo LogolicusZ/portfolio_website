@@ -20,22 +20,10 @@
   --font-spire:
     "Spire", "Geist Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #f260b3;
-  --color-secondary: #e860f2;
-  /* dark mode primary: #9f60f2 */
   --color-base-100: #fffefb;
   --color-base-content: oklch(0.141 0.005 285.823);
-  /* Default link colour. Was the old pink (--color-primary), which is a
-     leftover from the previous palette and no longer used anywhere else. */
+  /* Default link colour. */
   --color-link-primary: var(--color-accent-pink);
-  --color-link-secondary: var(--color-secondary);
-
-  /* Green accents for nav/footer hovers. Fully saturated for vibrancy, with
-     lightness solved so each still clears 4.5:1 on the page background. */
-  --color-accent-lime: #568200;
-  --color-accent-grass: #228800;
-  --color-accent-green: #008917;
-  --color-accent-forest: #00884f;
 
   /* Hot pink from the landing page (wordmark, contact and footer logo
      hovers). Used for all link text; the dark variant is the link hover. */

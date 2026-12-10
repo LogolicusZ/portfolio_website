@@ -43,7 +43,7 @@ async function dimsFor(assetPath) {
     const m = await sharp(path.join(STATIC, assetPath.replace(/^\//, ""))).metadata();
     v = { width: m.width, height: m.height };
   } catch {
-    v = null;
+    // Unreadable file: leave v as null.
   }
   dims.set(assetPath, v);
   return v;

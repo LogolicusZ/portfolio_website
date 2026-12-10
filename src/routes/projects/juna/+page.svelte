@@ -3,6 +3,7 @@
   import { inview } from '$lib/utils/inview';
   import Carousel from '$lib/components/Carousel.svelte';
   import Gallery from '$lib/components/Gallery.svelte';
+  import type { Image } from '$lib/types/gallerydata';
 
   const junaImages = [
     { src: '/assets/img/projects/juna/Juna_cyan.avif', alt: 'Cyan Juna Image' },
@@ -11,7 +12,7 @@
     { src: '/assets/img/projects/juna/file_11.avif', alt: 'Juna keyboard aesthetic shot' }
   ];
 
-  const images = [
+  const images: Image[] = [
     { src: '/assets/img/projects/juna/Juna_cyan.avif', alt: 'Photo 1', width: 2560, height: 1707 },
     { src: '/assets/img/projects/juna/file_6.avif',  alt: 'Photo 2', width: 2560, height: 1920 },
     { src: '/assets/img/projects/juna/file_7.avif',  alt: 'Photo 3', width: 2560, height: 1920 },
@@ -64,7 +65,7 @@
     class="reveal grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mt-10 md:mt-14 mb-12 md:mb-16"
   >
     <dl class="md:col-span-4 md:order-2 flex flex-col">
-      {#each specs as { label, value }}
+      {#each specs as { label, value } (label)}
         <div class="flex flex-col py-3 border-t border-current/10 last:border-b">
           <dt class="text-[11px] uppercase tracking-[0.15em] opacity-50">{label}</dt>
           <dd class="mt-1 text-sm">{value}</dd>
@@ -93,7 +94,9 @@
   <footer use:inview class="reveal mt-0.75 pt-8">
     <p class="text-[11px] uppercase tracking-[0.2em] opacity-50 mb-4">Links</p>
     <ul class="flex flex-col gap-2">
-      {#each links as { href, label }}
+      <!-- External URLs: resolve() is only for routes inside the site. -->
+      <!-- eslint-disable svelte/no-navigation-without-resolve -->
+      {#each links as { href, label } (href)}
         <li>
           <a
             {href}
@@ -106,6 +109,7 @@
           </a>
         </li>
       {/each}
+      <!-- eslint-enable svelte/no-navigation-without-resolve -->
     </ul>
   </footer>
 </section>

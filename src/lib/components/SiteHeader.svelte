@@ -1,12 +1,13 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import { resolve } from "$app/paths";
 
   const nav = [
-    { href: "/gallery/", label: "Gallery" },
-    { href: "/about/", label: "About Me" },
-    { href: "/projects/", label: "Projects" },
-    { href: "/blog/", label: "Blog" },
-  ];
+    { href: "/gallery", label: "Gallery" },
+    { href: "/about", label: "About Me" },
+    { href: "/projects", label: "Projects" },
+    { href: "/blog", label: "Blog" },
+  ] as const;
 
   const current = $derived(page.url.pathname.replace(/\/+$/, "") || "/");
 
@@ -41,7 +42,7 @@
 
 <header style="view-transition-name: site-header" class="px-gutter flex flex-col items-center pt-12 text-center md:pt-[4.9vw]">
   <a
-    href="/"
+    href={resolve("/")}
     class="unset-link gradient-hover font-spire text-logotype my-[-0.15em] py-[0.15em] leading-[0.75] no-underline"
     aria-label="logolicusz — home"
   >
@@ -61,10 +62,10 @@
 >
   <nav aria-label="Primary" class="nav-pill text-center">
     <ul class="flex items-center justify-center gap-x-[clamp(0.75rem,4.4vw,4.2rem)] whitespace-nowrap">
-      {#each nav as link}
+      {#each nav as link (link.href)}
         <li>
           <a
-            href={link.href}
+            href={resolve(link.href)}
             aria-current={isActive(link.href) ? "page" : undefined}
             class="pill unset-link text-nav block px-1 py-2 leading-tight no-underline md:p-0"
           >

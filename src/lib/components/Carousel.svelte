@@ -6,12 +6,13 @@
 
   interface Props {
     images: CarouselImage[];
-    autoplay?: boolean;
-    interval?: number;
     showControls?: boolean;
   }
 
-  let { images, autoplay = true, interval = 15000, showControls = false }: Props = $props();
+  let { images, showControls = false }: Props = $props();
+
+  const AUTOPLAY_INTERVAL_MS = 15000;
+  const SWIPE_THRESHOLD_PX = 50;
 
   let current = $state(0);
   let touchStartX = 0;
@@ -35,16 +36,19 @@
 
   function handleTouchEnd(e: TouchEvent) {
     const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    if (Math.abs(dx) > SWIPE_THRESHOLD_PX) (dx < 0 ? next : prev)();
   }
 
   $effect(() => {
-    if (!autoplay || images.length <= 1) return;
-    const id = setInterval(next, interval);
+    if (images.length <= 1) return;
+    const id = setInterval(next, AUTOPLAY_INTERVAL_MS);
     return () => clearInterval(id);
   });
 </script>
 
+<!-- The region is focusable on purpose so keyboard users can switch
+     images with the arrow keys without tabbing to the buttons. -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <div
   class="relative w-full group"
   role="region"
@@ -56,7 +60,7 @@
   ontouchend={handleTouchEnd}
 >
   <div class="relative w-full aspect-4/3 max-h-[min(65dvh,700px)] overflow-hidden rounded-sm">
-    {#each images as image, i}
+    {#each images as image, i (image)}
       <img
         src={image.src}
         alt={image.alt}
@@ -92,7 +96,7 @@
 
 {#if images.length > 1}
   <div class="absolute bottom-2 left-1/2 flex -translate-x-1/2 sm:bottom-4">
-    {#each images as image, i}
+    {#each images, i}
       <button
         type="button"
         onclick={() => (current = i)}

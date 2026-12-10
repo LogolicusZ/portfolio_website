@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
+
   const links = [
     {
       href: "https://www.instagram.com/logolicusz.kb/",
@@ -24,7 +26,7 @@
     class="flex flex-col items-center gap-y-4 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-[clamp(1.125rem,2.34vw,2.25rem)]"
   >
     <a
-      href="/"
+      href={resolve("/")}
       class="group unset-link no-underline"
       aria-label="logolicusz — home"
     >
@@ -49,7 +51,9 @@
       </svg>
     </a>
 
-    {#each links as link}
+    <!-- External URLs: resolve() is only for routes inside the site. -->
+    <!-- eslint-disable svelte/no-navigation-without-resolve -->
+    {#each links as link (link.href)}
       <a
         href={link.href}
         target="_blank"
@@ -59,9 +63,10 @@
         {link.label}
       </a>
     {/each}
+    <!-- eslint-enable svelte/no-navigation-without-resolve -->
 
     <a
-      href="/contact/"
+      href={resolve("/contact")}
       class="pill unset-link text-social leading-[1.1] decoration-[0.06em] underline-offset-[0.12em]"
     >
       Contact Me
@@ -73,7 +78,7 @@
   >
     <p>&copy; 2026 LogolicusZ</p>
     <a
-      href="/legal/"
+      href={resolve("/legal")}
       style="--accent: var(--color-accent-pink)"
       class="unset-link no-underline transition-colors hover:text-[var(--accent)]"
     >

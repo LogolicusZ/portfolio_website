@@ -1,16 +1,9 @@
 <script lang="ts">
-	import { onMount, onDestroy } from 'svelte';
+	import { onMount } from 'svelte';
+	import { asset } from '$app/paths';
 	import { initPhotoSwipe } from '$lib/photoswipe';
 	import { inview } from '$lib/utils/inview';
-
-	type Image = {
-		src: string;
-		width: number;
-		height: number;
-		alt?: string;
-		// Hairline border for images whose edges blend into the page.
-		outline?: boolean;
-	};
+	import type { Image } from '$lib/types/gallerydata';
 
 	let {
 		images,
@@ -19,7 +12,6 @@
 	}: { images: Image[]; hero?: Image | null; archive?: boolean } = $props();
 
 	let galleryEl = $state() as HTMLDivElement;
-	let destroyLightbox: (() => void) | null = null;
 	let columnCount = $state(3);
 
 	function computeColumnCount() {
@@ -55,15 +47,11 @@
 		mountedAt = performance.now();
 		computeColumnCount();
 		window.addEventListener('resize', computeColumnCount);
-		destroyLightbox = initPhotoSwipe(galleryEl);
-	});
-
-	onDestroy(() => {
-		if (typeof window !== 'undefined') {
+		const destroyLightbox = initPhotoSwipe(galleryEl);
+		return () => {
 			window.removeEventListener('resize', computeColumnCount);
-		}
-		destroyLightbox?.();
-		destroyLightbox = null;
+			destroyLightbox();
+		};
 	});
 </script>
 
@@ -72,7 +60,7 @@
 		{#if hero}
 			<a
 				use:inview
-				href={hero.src}
+				href={asset(hero.src)}
 				data-pswp-width={hero.width}
 				data-pswp-height={hero.height}
 				target="_blank"
@@ -89,12 +77,12 @@
 			</a>
 		{/if}
 		<div class={archive ? 'flex gap-1' : 'flex gap-4'}>
-			{#each columns as column, c}
+			{#each columns as column, c (c)}
 				<div class={archive ? 'flex min-w-0 flex-1 flex-col gap-1' : 'flex flex-1 flex-col gap-4'}>
-					{#each column as image}
+					{#each column as image (image)}
 						<a
 							use:inview={archive ? archiveDelay(c) : 0}
-							href={image.src}
+							href={asset(image.src)}
 							data-pswp-width={image.width}
 							data-pswp-height={image.height}
 							target="_blank"
