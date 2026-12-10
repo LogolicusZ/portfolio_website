@@ -1,8 +1,9 @@
 <script lang="ts">
   import { fly } from 'svelte/transition';
   import Gallery from '$lib/components/Gallery.svelte';
+  import type { Image } from '$lib/types/gallerydata';
 
-  const hero = {
+  const hero: Image = {
     src: '/assets/img/csirac/render8.avif',
     alt: 'CSIRAC render 8',
     width: 2560,
@@ -10,7 +11,7 @@
     outline: true
   };
 
-  const images = [
+  const images: Image[] = [
     { src: '/assets/img/csirac/render1.avif', alt: 'Render 1', width: 2353, height: 1324 },
     { src: '/assets/img/csirac/render2.avif', alt: 'Render 2', width: 2353, height: 1324 },
     { src: '/assets/img/csirac/render3.avif', alt: 'Render 3', width: 2353, height: 1324, outline: true },

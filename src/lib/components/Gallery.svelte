@@ -1,16 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { asset } from '$app/paths';
 	import { initPhotoSwipe } from '$lib/photoswipe';
 	import { inview } from '$lib/utils/inview';
-
-	type Image = {
-		src: string;
-		width: number;
-		height: number;
-		alt?: string;
-		// Hairline border for images whose edges blend into the page.
-		outline?: boolean;
-	};
+	import type { Image } from '$lib/types/gallerydata';
 
 	let {
 		images,
@@ -67,7 +60,7 @@
 		{#if hero}
 			<a
 				use:inview
-				href={hero.src}
+				href={asset(hero.src)}
 				data-pswp-width={hero.width}
 				data-pswp-height={hero.height}
 				target="_blank"
@@ -89,7 +82,7 @@
 					{#each column as image}
 						<a
 							use:inview={archive ? archiveDelay(c) : 0}
-							href={image.src}
+							href={asset(image.src)}
 							data-pswp-width={image.width}
 							data-pswp-height={image.height}
 							target="_blank"

@@ -3,6 +3,7 @@
   import { inview } from '$lib/utils/inview';
   import Carousel from '$lib/components/Carousel.svelte';
   import Gallery from '$lib/components/Gallery.svelte';
+  import type { Image } from '$lib/types/gallerydata';
 
   const junaImages = [
     { src: '/assets/img/projects/juna/Juna_cyan.avif', alt: 'Cyan Juna Image' },
@@ -11,7 +12,7 @@
     { src: '/assets/img/projects/juna/file_11.avif', alt: 'Juna keyboard aesthetic shot' }
   ];
 
-  const images = [
+  const images: Image[] = [
     { src: '/assets/img/projects/juna/Juna_cyan.avif', alt: 'Photo 1', width: 2560, height: 1707 },
     { src: '/assets/img/projects/juna/file_6.avif',  alt: 'Photo 2', width: 2560, height: 1920 },
     { src: '/assets/img/projects/juna/file_7.avif',  alt: 'Photo 3', width: 2560, height: 1920 },
