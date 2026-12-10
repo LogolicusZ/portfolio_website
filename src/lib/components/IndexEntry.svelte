@@ -11,6 +11,8 @@
     image = null,
     delay = 0,
     priority = false,
+    cta = "Read me",
+    shaded = true,
   }: {
     href: string;
     title: string;
@@ -19,6 +21,10 @@
     image?: Image | null;
     delay?: number;
     priority?: boolean;
+    /** Text revealed over the image on hover/focus. */
+    cta?: string;
+    /** Darken the image slightly before hover. */
+    shaded?: boolean;
   } = $props();
 </script>
 
@@ -35,15 +41,15 @@
         class="aspect-video w-full object-cover"
       />
 
-      <!-- Slightly darkened by default so the text reads; darkens further on
-           hover/focus and reveals the call to action. -->
+      <!-- Optionally darkened by default so the text reads; darkens further
+           on hover/focus and reveals the call to action. -->
       <div
-        class="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors duration-300 group-hover:bg-black/60 group-focus-visible:bg-black/60"
+        class="absolute inset-0 flex items-center justify-center {shaded ? 'bg-black/30' : 'bg-black/0'} transition-colors duration-300 group-hover:bg-black/60 group-focus-visible:bg-black/60"
       >
         <span
           class="font-mono text-sm tracking-widest text-white uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
-          Read me
+          {cta}
         </span>
       </div>
 
